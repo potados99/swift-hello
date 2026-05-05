@@ -82,10 +82,6 @@ struct CardRow: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .fill(.background) // 시스템 배경색
         )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(.quaternary, lineWidth: 1)
-        )
         .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 4)
     }
 }
