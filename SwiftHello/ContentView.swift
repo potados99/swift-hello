@@ -86,6 +86,19 @@ struct CardRow: View {
     }
 }
 
+/// 저 카드를 버튼에 넣어서 쓸 건데, 그 버튼이 눌린 상태일 때 적용할 스타일입니다.
+struct TouchDownStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
+            .animation(.easeInOut(duration: 0.2), value: configuration.isPressed)
+            .sensoryFeedback(
+                .impact(flexibility: .rigid),
+                trigger: configuration.isPressed
+            )
+    }
+}
+
 struct ContentView: View {
     @State private var items: [CardItem] = DataFactory.makeItems(count: 20)
 
@@ -93,12 +106,16 @@ struct ContentView: View {
         NavigationStack {
             List {
                 ForEach(items) { item in
-                    CardRow(item: item)
+                    Button {
+                        // 터치 액션
+                    } label: {
+                        CardRow(item: item)
+                    }
+                    .buttonStyle(TouchDownStyle())
                         .listRowInsets(
                             .init(top: 8, leading: 16, bottom: 8, trailing: 16))
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
-
                 }
             }
             .listStyle(.plain)
